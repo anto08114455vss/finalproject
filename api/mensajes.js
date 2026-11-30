@@ -82,7 +82,13 @@ function crearTransporter() {
   const smtpUser = (process.env.SMTP_USER || '').trim();
   const smtpPass = (process.env.SMTP_PASS || '').trim();
   if (!smtpUser || !smtpPass) {
-    return null;
+    const faltantes = [
+      !smtpUser ? 'SMTP_USER' : null,
+      !smtpPass ? 'SMTP_PASS' : null,
+    ].filter(Boolean).join(' y ');
+    return {
+      error: `Falta ${faltantes} en el entorno "${process.env.VERCEL_ENV || 'desconocido'}" de Vercel.`,
+    };
   }
   return {
     smtpUser,
@@ -127,11 +133,11 @@ async function manejarEnviar(req, res) {
   await guardarMensajes(msgs);
 
   const mailer = crearTransporter();
-  if (!mailer) {
-    console.error('SMTP_USER o SMTP_PASS no configurados en Vercel.');
+  if (mailer.error) {
+    console.error(mailer.error);
     return res.status(500).json({
       ok: false,
-      msg: 'El mensaje se guardó en el panel, pero no se pudo enviar el correo: falta configurar SMTP_USER y SMTP_PASS en Vercel.',
+      msg: `El mensaje se guardó en el panel, pero no se pudo enviar el correo: ${mailer.error}`,
     });
   }
 
@@ -201,10 +207,10 @@ async function manejarResponder(req, res) {
   }
 
   const mailer = crearTransporter();
-  if (!mailer) {
+  if (mailer.error) {
     return res.status(500).json({
       ok: false,
-      msg: 'Falta configurar SMTP_USER y SMTP_PASS en las variables de entorno de Vercel.',
+      msg: mailer.error,
     });
   }
 
