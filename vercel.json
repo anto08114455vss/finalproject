@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/enviar",
+      "destination": "/api/mensajes?accion=enviar"
+    }
+  ]
+}

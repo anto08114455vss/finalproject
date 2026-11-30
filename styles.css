@@ -65,3 +65,20 @@ table{min-width:520px}
 footer{padding:16px 12px}
 }
 @media(max-width:360px){.grid{gap:8px}.cover{height:130px}.info .btn{font-size:.75rem}nav a{font-size:.8rem}}
+
+/* ===== Portadas con <img>, vista previa y panel de mensajes ===== */
+.cover{position:relative;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cover .cover-title{position:relative;z-index:1}
+.img-field{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.img-field input{flex:1;min-width:200px}
+.upload-btn{white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.img-preview{display:flex;align-items:center;gap:12px;background:#faf6ee;border:1px solid #e2d6c0;border-radius:8px;padding:10px}
+.img-preview[hidden]{display:none}
+.img-preview img{width:58px;height:78px;object-fit:cover;border-radius:4px;background:#ddd}
+.msg-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.msg-filters{display:flex;gap:6px;flex-wrap:wrap}
+.msg-filter.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.reply-box{margin-top:12px;padding-top:12px;border-top:1px dashed #ddd;display:flex;flex-direction:column;gap:8px}
+.reply-history{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.reply-item{background:#f4faf4;border-left:3px solid #2e7d32;padding:8px 12px;border-radius:6px;font-size:.9rem}

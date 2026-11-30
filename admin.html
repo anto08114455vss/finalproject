@@ -7,9 +7,25 @@
 <input id="f_t" placeholder="Título" required><input id="f_a" placeholder="Autor" required>
 <select id="f_c"><option>Perú</option><option>Antigua</option><option>Mundial</option></select>
 <input id="f_p" type="number" step="0.01" min="0" placeholder="Precio (S/)" required><input id="f_s" type="number" min="0" placeholder="Stock" required>
-<input id="f_i" placeholder="URL de imagen (opcional)"><button class="btn full">Guardar libro</button></form>
+<div class="full img-field">
+  <input id="f_i" placeholder="URL de imagen (opcional, ej. https://... o sube una)">
+  <label class="btn sec upload-btn">📁 Subir imagen<input type="file" id="f_file" accept="image/*" hidden></label>
+</div>
+<div id="f_preview_box" class="full img-preview" hidden>
+  <img id="f_preview" referrerpolicy="no-referrer" alt="Vista previa de portada">
+  <span id="f_preview_msg"></span>
+</div>
+<button class="btn full">Guardar libro</button></form>
 <h3>Libros registrados</h3><div class="wrap"><table><thead><tr><th>Título</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="filas"></tbody></table></div>
 <h3>Mensajes de contacto <span id="badge_msg" style="background:#e74c3c;color:#fff;border-radius:12px;padding:2px 10px;font-size:13px;margin-left:8px;display:none"></span></h3>
+<div class="msg-toolbar">
+  <div class="msg-filters">
+    <button type="button" class="btn sec msg-filter on" data-filtro="todos">Todos</button>
+    <button type="button" class="btn sec msg-filter" data-filtro="noleidos">No leídos</button>
+    <button type="button" class="btn sec msg-filter" data-filtro="respondidos">Respondidos</button>
+  </div>
+  <button type="button" id="btn_refrescar_msg" class="btn sec">🔄 Actualizar</button>
+</div>
 <div id="lista_msg"><p style="color:#888">Cargando mensajes…</p></div>
 </section>
 </main><footer></footer><script src="app.js"></script></body></html>

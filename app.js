@@ -8,7 +8,7 @@ const SEED = [
     { id: 6, t: 'La Guerra del Pacífico', a: 'C. Salazar', c: 'Perú', p: 54.9, s: 11, i: 'media/libro6.jpg' },
     { id: 7, t: 'La Revolución Francesa', a: 'J. Moreau', c: 'Mundial', p: 62, s: 6, i: 'media/libro7.svg' },
     { id: 8, t: 'Moche y Chimú', a: 'E. Castillo', c: 'Perú', p: 57.5, s: 5, i: 'media/libro8.jpg' },
-    { id: 9,  t: 'Sapiens: De animales a dioses', a: 'Yuval Noah Harari', c: 'Mundial', p: 79.9, s: 15, i: 'https://covers.openlibrary.org/b/isbn/9788499926223-M.jpg' },
+    { id: 9, t: 'Sapiens: De animales a dioses', a: 'Yuval Noah Harari', c: 'Mundial', p: 79.9, s: 15, i: 'https://covers.openlibrary.org/b/isbn/9788499926223-M.jpg' },
     { id: 10, t: 'Historia del Perú', a: 'Jorge Basadre Grohmann', c: 'Perú', p: 89.9, s: 6, i: 'https://covers.openlibrary.org/b/isbn/9788476302378-M.jpg' },
     { id: 11, t: 'Los comentarios reales de los Incas', a: 'Inca Garcilaso de la Vega', c: 'Perú', p: 55.0, s: 9, i: 'https://covers.openlibrary.org/b/isbn/9788437604183-M.jpg' },
     { id: 12, t: 'Breve historia del mundo', a: 'Ernst H. Gombrich', c: 'Mundial', p: 52.9, s: 11, i: 'https://covers.openlibrary.org/b/isbn/9788484325246-M.jpg' },
@@ -22,9 +22,21 @@ const $ = s => document.querySelector(s);
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || SEED } catch (e) { return SEED } };
 const save = b => { try { localStorage.setItem(KEY, JSON.stringify(b)) } catch (e) { } };
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const normalizarUrlImagen = url => {
+    let u = String(url || '').trim();
+    if (!u) return '';
+    if (u.startsWith('data:image/') || u.startsWith('media/') || u.startsWith('/')) return u;
+    const driveFile = u.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (driveFile) return `https://lh3.googleusercontent.com/d/${driveFile[1]}`;
+    const driveOpen = u.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
+    if (driveOpen) return `https://lh3.googleusercontent.com/d/${driveOpen[1]}`;
+    if (!/^https?:\/\//i.test(u) && /^[\w.-]+\.[a-z]{2,}/i.test(u)) u = 'https://' + u;
+    return u;
+};
 const cover = b => {
     let h = 0; for (const ch of b.t) h = (h * 31 + ch.charCodeAt(0)) % 360;
-    return `<div class="cover" style="background-color:hsl(${h},45%,28%);${b.i ? `background-image:url('${encodeURI(b.i)}')` : ''}">${b.i ? '' : esc(b.t)}</div>`
+    const imgUrl = normalizarUrlImagen(b.i);
+    return `<div class="cover" style="background-color:hsl(${h},45%,28%)"><span class="cover-title">${esc(b.t)}</span>${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(b.t)}" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}</div>`
 };
 const card = b => `<article class="card">${cover(b)}<div class="info"><strong>${esc(b.t)}</strong><small>${esc(b.a)} · ${esc(b.c)}</small><span class="price">S/ ${(+b.p).toFixed(2)}</span><small>${b.s > 0 ? 'Stock: ' + b.s : 'Agotado'}</small><a class="btn" target="_blank" href="https://wa.me/${WA}?text=${encodeURIComponent('¡Hola! 👋 Estoy interesado en el siguiente libro:\n\n📖 *' + b.t + '*\n✍️ Autor: ' + b.a + '\n💰 Precio: S/ ' + (+b.p).toFixed(2) + '\n\n¿Está disponible? Me gustaría comprarlo 😊')}">Pedir por WhatsApp</a></div></article>`;
 
@@ -63,6 +75,17 @@ if (pg == 'catalogo') {
 if (pg == 'admin') {
     const K = ['t', 'a', 'c', 'p', 's', 'i'];
     const ok = () => sessionStorage.getItem('adm') == '1';
+    const actualizarPreview = raw => {
+        const box = $('#f_preview_box'), img = $('#f_preview'), msg = $('#f_preview_msg');
+        const url = normalizarUrlImagen(raw);
+        if (!url) { box.hidden = true; img.removeAttribute('src'); msg.textContent = ''; return; }
+        box.hidden = false;
+        msg.textContent = 'Cargando imagen…';
+        msg.style.color = '#666';
+        img.onload = () => { msg.textContent = '✅ Imagen lista para mostrar'; msg.style.color = '#155724'; };
+        img.onerror = () => { msg.textContent = '❌ No se pudo cargar esta URL (prueba otra o sube una imagen)'; msg.style.color = '#721c24'; };
+        img.src = url;
+    };
     const tabla = () => { $('#filas').innerHTML = load().map(b => `<tr><td>${esc(b.t)}</td><td>${esc(b.c)}</td><td>S/ ${(+b.p).toFixed(2)}</td><td>${b.s}</td><td><button class="btn sec" data-e="${b.id}">Editar</button> <button class="btn sec" data-d="${b.id}">Borrar</button></td></tr>`).join('') };
     const vista = () => {
         $('#login').hidden = ok(); $('#panel').hidden = !ok();
@@ -70,62 +93,182 @@ if (pg == 'admin') {
     };
     $('#entrar').onclick = () => { if ($('#clave').value == CLAVE) { sessionStorage.setItem('adm', '1'); vista() } else alert('Clave incorrecta') };
     $('#salir').onclick = () => { sessionStorage.removeItem('adm'); vista() };
+    $('#f_i').addEventListener('input', e => actualizarPreview(e.target.value));
+    $('#f_file').addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+            const img = new Image();
+            img.onload = () => {
+                const max = 420, ratio = Math.min(1, max / Math.max(img.width, img.height));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(img.width * ratio);
+                canvas.height = Math.round(img.height * ratio);
+                canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+                $('#f_i').value = dataUrl;
+                actualizarPreview(dataUrl);
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+    });
     $('#filas').onclick = e => {
         const d = e.target.dataset, l = load();
         if (d.d && confirm('¿Eliminar este libro?')) { save(l.filter(b => b.id != d.d)); tabla() }
-        if (d.e) { const b = l.find(x => x.id == d.e); K.forEach(k => $('#f_' + k).value = b[k] || ''); $('#f_id').value = b.id; scrollTo(0, 0) }
+        if (d.e) {
+            const b = l.find(x => x.id == d.e);
+            K.forEach(k => $('#f_' + k).value = b[k] || '');
+            $('#f_id').value = b.id;
+            actualizarPreview(b.i || '');
+            scrollTo(0, 0);
+        }
     };
     $('#form').onsubmit = e => {
         e.preventDefault(); const l = load(), id = +$('#f_id').value, b = { id: id || Date.now() };
-        K.forEach(k => b[k] = $('#f_' + k).value.trim()); b.p = +b.p; b.s = +b.s;
-        save(id ? l.map(x => x.id == id ? b : x) : [...l, b]); e.target.reset(); $('#f_id').value = ''; tabla()
+        K.forEach(k => b[k] = $('#f_' + k).value.trim());
+        b.i = normalizarUrlImagen(b.i);
+        b.p = +b.p; b.s = +b.s;
+        save(id ? l.map(x => x.id == id ? b : x) : [...l, b]);
+        e.target.reset(); $('#f_id').value = ''; actualizarPreview(''); tabla();
     };
 
     // ── Mensajes de contacto ──────────────────────────────────
     const MSG_API = (location.hostname === 'localhost' && location.pathname.includes('/libreria-historia'))
         ? 'mensajes.php'
         : '/api/mensajes';
+    let mensajesCache = [];
+    let filtroMsg = 'todos';
+
+    document.querySelectorAll('.msg-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.msg-filter').forEach(b => b.classList.remove('on'));
+            btn.classList.add('on');
+            filtroMsg = btn.dataset.filtro;
+            renderMensajes();
+        });
+    });
+    $('#btn_refrescar_msg').addEventListener('click', () => cargarMensajes());
+
+    function renderMensajes() {
+        const noLeidos = mensajesCache.filter(m => !m.leido).length;
+        const badge = $('#badge_msg');
+        if (noLeidos > 0) { badge.style.display = 'inline'; badge.textContent = noLeidos + ' nuevo' + (noLeidos > 1 ? 's' : ''); }
+        else { badge.style.display = 'none'; }
+
+        const lista = mensajesCache.filter(m => {
+            if (filtroMsg === 'noleidos') return !m.leido;
+            if (filtroMsg === 'respondidos') return Array.isArray(m.respuestas) && m.respuestas.length > 0;
+            return true;
+        });
+
+        if (!lista.length) {
+            $('#lista_msg').innerHTML = `<p style="color:#888">${mensajesCache.length ? 'No hay mensajes en esta categoría.' : 'No hay mensajes aún.'}</p>`;
+            return;
+        }
+        $('#lista_msg').innerHTML = lista.map(m => {
+            const resps = Array.isArray(m.respuestas) ? m.respuestas : [];
+            const respHtml = resps.length ? `<div class="reply-history">${resps.map(r => `<div class="reply-item"><strong>↩️ Respuesta enviada</strong> <small style="color:#555">(${esc(r.fecha || '')})</small><div style="white-space:pre-wrap;margin-top:4px">${esc(r.texto)}</div></div>`).join('')}</div>` : '';
+            return `
+            <div class="box" style="margin-bottom:12px;border-left:4px solid ${m.leido ? (resps.length ? '#2e7d32' : '#ccc') : '#e74c3c'};padding:14px 18px">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
+                <div>
+                  <strong>${esc(m.nombre)}</strong>
+                  ${m.leido ? '' : '<span style="background:#e74c3c;color:#fff;border-radius:10px;font-size:11px;padding:1px 8px;margin-left:6px">Nuevo</span>'}
+                  ${resps.length ? '<span style="background:#2e7d32;color:#fff;border-radius:10px;font-size:11px;padding:1px 8px;margin-left:6px">Respondido</span>' : ''}
+                  <br><small style="color:#888">${esc(m.correo)} · ${esc(m.fecha)}</small>
+                </div>
+                <div style="display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap">
+                  <button type="button" class="btn sec" style="font-size:13px;padding:4px 10px" onclick="toggleReply('${esc(m.id)}')">✉️ Responder</button>
+                  ${!m.leido ? `<button type="button" class="btn sec" style="font-size:13px;padding:4px 10px" onclick="marcarLeido('${esc(m.id)}')">Marcar leído</button>` : ''}
+                  <button type="button" class="btn sec" style="font-size:13px;padding:4px 10px;background:#c0392b;color:#fff" onclick="borrarMsg('${esc(m.id)}')">Borrar</button>
+                </div>
+              </div>
+              <p style="margin:10px 0 0;white-space:pre-wrap">${esc(m.mensaje)}</p>
+              ${respHtml}
+              <div id="reply_box_${esc(m.id)}" class="reply-box" hidden>
+                <textarea id="reply_txt_${esc(m.id)}" rows="3" placeholder="Escribe tu respuesta para ${esc(m.nombre)} (${esc(m.correo)})…"></textarea>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                  <button type="button" class="btn" id="reply_btn_${esc(m.id)}" style="font-size:13px;padding:6px 14px" onclick="enviarRespuesta('${esc(m.id)}')">Enviar respuesta por correo</button>
+                  <button type="button" class="btn sec" style="font-size:13px;padding:6px 12px" onclick="toggleReply('${esc(m.id)}')">Cancelar</button>
+                  <span id="reply_status_${esc(m.id)}" style="font-size:13px"></span>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+    }
 
     function cargarMensajes() {
         fetch(`${MSG_API}?accion=listar`)
             .then(r => r.json())
             .then(msgs => {
-                const noLeidos = msgs.filter(m => !m.leido).length;
-                const badge = $('#badge_msg');
-                if (noLeidos > 0) { badge.style.display = 'inline'; badge.textContent = noLeidos + ' nuevo' + (noLeidos > 1 ? 's' : ''); }
-                else { badge.style.display = 'none'; }
-
-                if (!msgs.length) {
-                    $('#lista_msg').innerHTML = '<p style="color:#888">No hay mensajes aún.</p>';
-                    return;
-                }
-                $('#lista_msg').innerHTML = msgs.map(m => `
-                <div class="box" style="margin-bottom:12px;border-left:4px solid ${m.leido ? '#ccc' : '#e74c3c'};padding:14px 18px">
-                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
-                    <div>
-                      <strong>${esc(m.nombre)}</strong>
-                      ${m.leido ? '' : '<span style="background:#e74c3c;color:#fff;border-radius:10px;font-size:11px;padding:1px 8px;margin-left:6px">Nuevo</span>'}
-                      <br><small style="color:#888">${esc(m.correo)} · ${esc(m.fecha)}</small>
-                    </div>
-                    <div style="display:flex;gap:6px;flex-shrink:0">
-                      <a class="btn sec" href="mailto:${esc(m.correo)}?subject=Re: Tu consulta en Crónicas %26 Pergaminos" style="font-size:13px;padding:4px 10px">Responder</a>
-                      ${!m.leido ? `<button class="btn sec" style="font-size:13px;padding:4px 10px" onclick="marcarLeido('${m.id}')">Marcar leído</button>` : ''}
-                      <button class="btn sec" style="font-size:13px;padding:4px 10px;background:#c0392b;color:#fff" onclick="borrarMsg('${m.id}')">Borrar</button>
-                    </div>
-                  </div>
-                  <p style="margin:10px 0 0;white-space:pre-wrap">${esc(m.mensaje)}</p>
-                </div>`).join('');
+                mensajesCache = Array.isArray(msgs) ? msgs : [];
+                renderMensajes();
             })
-            .catch(() => { $('#lista_msg').innerHTML = '<p style="color:#c00">No se pudo conectar con el servidor. ¿Está XAMPP activo?</p>'; });
+            .catch(() => { $('#lista_msg').innerHTML = '<p style="color:#c00">No se pudo conectar con el servidor.</p>'; });
     }
 
+    window.toggleReply = id => {
+        const box = document.getElementById(`reply_box_${id}`);
+        if (!box) return;
+        box.hidden = !box.hidden;
+        if (!box.hidden) document.getElementById(`reply_txt_${id}`)?.focus();
+    };
+
+    window.enviarRespuesta = id => {
+        const m = mensajesCache.find(x => String(x.id) === String(id));
+        const txt = document.getElementById(`reply_txt_${id}`);
+        const btn = document.getElementById(`reply_btn_${id}`);
+        const st = document.getElementById(`reply_status_${id}`);
+        if (!m || !txt) return;
+        const respuesta = txt.value.trim();
+        if (!respuesta) { st.style.color = '#c00'; st.textContent = 'Escribe una respuesta primero.'; return; }
+
+        btn.disabled = true;
+        btn.textContent = 'Enviando…';
+        st.textContent = '';
+
+        fetch(`${MSG_API}?accion=responder`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                id: m.id,
+                correo: m.correo,
+                nombre: m.nombre,
+                asunto: 'Re: Tu consulta en Crónicas & Pergaminos',
+                respuesta,
+            }),
+        })
+            .then(r => r.json())
+            .then(d => {
+                if (d.ok) {
+                    st.style.color = '#155724';
+                    st.textContent = '✅ ' + d.msg;
+                    setTimeout(() => cargarMensajes(), 600);
+                } else {
+                    st.style.color = '#c00';
+                    st.textContent = '❌ ' + (d.msg || 'Error al enviar.');
+                    btn.disabled = false;
+                    btn.textContent = 'Enviar respuesta por correo';
+                }
+            })
+            .catch(() => {
+                st.style.color = '#c00';
+                st.textContent = '❌ Error de conexión al enviar.';
+                btn.disabled = false;
+                btn.textContent = 'Enviar respuesta por correo';
+            });
+    };
+
     window.marcarLeido = id => {
-        fetch(`${MSG_API}?accion=leer&id=${id}`)
+        fetch(`${MSG_API}?accion=leer&id=${encodeURIComponent(id)}`)
             .then(() => cargarMensajes());
     };
     window.borrarMsg = id => {
         if (confirm('¿Eliminar este mensaje?'))
-            fetch(`${MSG_API}?accion=borrar&id=${id}`)
+            fetch(`${MSG_API}?accion=borrar&id=${encodeURIComponent(id)}`)
                 .then(() => cargarMensajes());
     };
     vista();
