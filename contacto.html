@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contacto · Crónicas &amp; Pergaminos</title><link rel="stylesheet" href="styles.css"></head><body data-p="contacto"><header></header><main>
+<h2>Contáctanos</h2>
+<div class="cols"><div class="box"><h3>Datos</h3><p>📍 Piura, Perú<br>📞 +51 948 999 002<br>✉️ contacto@cronicasypergaminos.pe<br>🕘 Lun–Sáb 9:00–19:00</p>
+<a class="btn" target="_blank" href="https://wa.me/51948999002">Escríbenos por WhatsApp</a></div>
+<form class="box f" id="fcontacto">
+<input name="nombre" id="c_nombre" placeholder="Tu nombre" required><input name="correo" id="c_correo" type="email" placeholder="Tu correo" required>
+<textarea class="full" name="mensaje" id="c_mensaje" rows="5" placeholder="Tu mensaje" required></textarea>
+<button class="btn full" id="c_btn">Enviar mensaje</button>
+<div id="c_aviso" style="display:none;margin-top:12px;padding:12px 16px;border-radius:8px;font-weight:600"></div>
+</form>
+<script>
+document.getElementById('fcontacto').addEventListener('submit',function(e){
+  e.preventDefault();
+  const btn=document.getElementById('c_btn');
+  const av=document.getElementById('c_aviso');
+  btn.disabled=true; btn.textContent='Enviando…';
+  av.style.display='none';
+  const nombre=document.getElementById('c_nombre').value;
+  const correo=document.getElementById('c_correo').value;
+  const mensaje=document.getElementById('c_mensaje').value;
+  const esPhp=location.hostname==='localhost'&&location.pathname.includes('/libreria-historia');
+  const req=esPhp
+    ? (()=>{const fd=new FormData();fd.append('nombre',nombre);fd.append('correo',correo);fd.append('mensaje',mensaje);return fetch('enviar.php',{method:'POST',body:fd});})()
+    : fetch('/api/enviar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre,correo,mensaje})});
+  req
+    .then(r=>r.json())
+    .then(d=>{
+      av.style.display='block';
+      if(d.ok){
+        av.style.background='#d4edda'; av.style.color='#155724';
+        av.textContent='✅ '+d.msg;
+        document.getElementById('fcontacto').reset();
+      } else {
+        av.style.background='#f8d7da'; av.style.color='#721c24';
+        av.textContent='❌ '+d.msg;
+      }
+      btn.disabled=false; btn.textContent='Enviar mensaje';
+    })
+    .catch(()=>{
+      av.style.display='block'; av.style.background='#f8d7da'; av.style.color='#721c24';
+      av.textContent='❌ Error de conexión. Intenta de nuevo.';
+      btn.disabled=false; btn.textContent='Enviar mensaje';
+    });
+});
+</script></div>
+</main><footer></footer><script src="app.js"></script></body></html>

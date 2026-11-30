@@ -1,0 +1,9 @@
+{
+  "name": "cronicas-y-pergaminos",
+  "version": "1.0.0",
+  "description": "Librería especializada en historia del Perú y del mundo",
+  "private": true,
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

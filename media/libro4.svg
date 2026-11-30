@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="560" viewBox="0 0 400 560">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a3a4a"/>
+      <stop offset="50%" stop-color="#0d2233"/>
+      <stop offset="100%" stop-color="#091820"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8B6914"/>
+      <stop offset="50%" stop-color="#F5D060"/>
+      <stop offset="100%" stop-color="#8B6914"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C8A84B"/>
+      <stop offset="100%" stop-color="#8B6914"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a3a5c"/>
+      <stop offset="60%" stop-color="#C87941"/>
+      <stop offset="100%" stop-color="#D4A050"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="400" height="560" fill="url(#bg)"/>
+
+  <!-- Outer gold border -->
+  <rect x="10" y="10" width="380" height="540" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="16" y="16" width="368" height="528" fill="none" stroke="url(#gold)" stroke-width="1"/>
+
+  <!-- Corner ornaments -->
+  <g fill="#F5D060" opacity="0.9">
+    <polygon points="20,20 40,20 20,40" /><polygon points="380,20 360,20 380,40" />
+    <polygon points="20,540 40,540 20,520" /><polygon points="380,540 360,540 380,520" />
+  </g>
+
+  <!-- Top hieroglyphic band -->
+  <rect x="20" y="20" width="360" height="22" fill="#8B6914" opacity="0.4"/>
+  <text x="200" y="36" text-anchor="middle" font-family="serif" font-size="13" fill="#F5D060" letter-spacing="8">𓂀 𓋴 𓅱 𓏏 𓀭 𓇯</text>
+
+  <!-- Scene: sky -->
+  <rect x="22" y="44" width="356" height="200" fill="url(#sky)"/>
+
+  <!-- Sun disk -->
+  <circle cx="200" cy="90" r="35" fill="#F5A020" opacity="0.9"/>
+  <circle cx="200" cy="90" r="30" fill="#FFCC00"/>
+  <!-- Sun rays -->
+  <g stroke="#F5A020" stroke-width="2" opacity="0.6">
+    <line x1="200" y1="48" x2="200" y2="38"/>
+    <line x1="225" y1="55" x2="232" y2="47"/>
+    <line x1="242" y1="72" x2="252" y2="66"/>
+    <line x1="175" y1="55" x2="168" y2="47"/>
+    <line x1="158" y1="72" x2="148" y2="66"/>
+  </g>
+
+  <!-- Desert ground -->
+  <rect x="22" y="210" width="356" height="34" fill="#C8A050"/>
+
+  <!-- Pyramid 1 (Great Pyramid) -->
+  <polygon points="130,244 200,130 270,244" fill="#D4A84B" opacity="0.95"/>
+  <polygon points="130,244 200,130 270,244" fill="none" stroke="#8B6914" stroke-width="1"/>
+  <!-- Pyramid shading -->
+  <polygon points="200,130 270,244 200,244" fill="#8B6210" opacity="0.4"/>
+
+  <!-- Pyramid 2 (smaller) -->
+  <polygon points="260,244 310,175 360,244" fill="#C09040" opacity="0.9"/>
+  <polygon points="295,175 360,244 310,175" fill="#7A5A10" opacity="0.4"/>
+
+  <!-- Sphinx silhouette -->
+  <g fill="#8B6210" opacity="0.85">
+    <rect x="40" y="224" width="80" height="20" rx="4"/>
+    <ellipse cx="118" cy="218" rx="20" ry="22"/>
+    <rect x="98" y="218" width="22" height="8"/>
+    <!-- headdress lines -->
+    <rect x="102" y="200" width="12" height="18" rx="2"/>
+  </g>
+
+  <!-- Eye of Horus -->
+  <g transform="translate(185,155)" fill="none" stroke="#F5D060" stroke-width="1.5">
+    <ellipse cx="15" cy="10" rx="14" ry="8"/>
+    <circle cx="15" cy="10" r="4" fill="#F5D060"/>
+    <line x1="15" y1="18" x2="10" y2="28"/>
+    <line x1="10" y1="28" x2="6" y2="26"/>
+  </g>
+
+  <!-- Middle decorative band -->
+  <rect x="20" y="244" width="360" height="12" fill="url(#gold)" opacity="0.5"/>
+
+  <!-- Title area -->
+  <rect x="20" y="256" width="360" height="140" fill="#0a1f30" opacity="0.8"/>
+
+  <!-- Title -->
+  <text x="200" y="296" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="bold" fill="#F5D060" letter-spacing="1">EGIPTO,</text>
+  <text x="200" y="322" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="bold" fill="#F5D060" letter-spacing="1">TIERRA DE</text>
+  <text x="200" y="348" text-anchor="middle" font-family="Georgia,serif" font-size="20" font-weight="bold" fill="#F5D060" letter-spacing="1">FARAONES</text>
+
+  <!-- Divider -->
+  <line x1="60" y1="362" x2="340" y2="362" stroke="#F5D060" stroke-width="1" opacity="0.6"/>
+
+  <!-- Subtitle -->
+  <text x="200" y="382" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#C8A84B" letter-spacing="2">Historia del Antiguo Egipto</text>
+
+  <!-- Bottom band -->
+  <rect x="20" y="396" width="360" height="12" fill="url(#gold)" opacity="0.5"/>
+
+  <!-- Author area -->
+  <rect x="20" y="408" width="360" height="132" fill="#0a1f30" opacity="0.6"/>
+
+  <!-- Scarab decoration -->
+  <ellipse cx="200" cy="440" rx="22" ry="14" fill="none" stroke="#F5D060" stroke-width="1.5" opacity="0.7"/>
+  <ellipse cx="200" cy="440" rx="10" ry="12" fill="#1a4a6a" stroke="#F5D060" stroke-width="1"/>
+  <line x1="178" y1="435" x2="162" y2="428" stroke="#F5D060" stroke-width="1" opacity="0.6"/>
+  <line x1="178" y1="440" x2="160" y2="440" stroke="#F5D060" stroke-width="1" opacity="0.6"/>
+  <line x1="178" y1="445" x2="162" y2="452" stroke="#F5D060" stroke-width="1" opacity="0.6"/>
+  <line x1="222" y1="435" x2="238" y2="428" stroke="#F5D060" stroke-width="1" opacity="0.6"/>
+  <line x1="222" y1="440" x2="240" y2="440" stroke="#F5D060" stroke-width="1" opacity="0.6"/>
+  <line x1="222" y1="445" x2="238" y2="452" stroke="#F5D060" stroke-width="1" opacity="0.6"/>
+
+  <!-- Author -->
+  <text x="200" y="490" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#F5D060" letter-spacing="3">A. NASSER</text>
+  <line x1="100" y1="500" x2="300" y2="500" stroke="#F5D060" stroke-width="0.8" opacity="0.5"/>
+
+  <!-- Bottom hieroglyphic band -->
+  <rect x="20" y="518" width="360" height="22" fill="#8B6914" opacity="0.4"/>
+  <text x="200" y="534" text-anchor="middle" font-family="serif" font-size="13" fill="#F5D060" letter-spacing="8">𓆣 𓊪 𓋹 𓂋 𓆑 𓇋</text>
+</svg>

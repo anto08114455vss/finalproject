@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multimedia · Crónicas &amp; Pergaminos</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+/* ── Cabecera de sección ─────────────────────────── */
+.mm-header{margin:2.5rem 0 .6rem;display:flex;align-items:center;gap:14px}
+.mm-header::after{content:'';flex:1;height:1px;background:var(--gold);opacity:.5}
+.mm-label{font-family:Georgia,serif;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:3px 10px;border-radius:3px;white-space:nowrap}
+.mm-header h2{margin:0;padding:0;border:none;font-size:1.3rem;color:var(--brand);white-space:nowrap}
+
+/* ── Videos ──────────────────────────────────────── */
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-bottom:3rem}
+.video-card{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 2px 12px #00000012;transition:box-shadow .25s}
+.video-card:hover{box-shadow:0 6px 24px #00000022}
+.video-card iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
+.vc-info{padding:14px 16px 16px;border-top:3px solid var(--gold)}
+.vc-info strong{display:block;font-size:.95rem;color:var(--ink);margin-bottom:5px;line-height:1.4}
+.vc-info span{font-size:.78rem;color:#888;font-family:Georgia,serif;font-style:italic}
+
+/* ── Audio ───────────────────────────────────────── */
+.audio-intro{background:var(--brand);color:#f3e6c8;border-radius:4px;padding:22px 28px;margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.audio-intro p{margin:6px 0 0;font-size:.88rem;opacity:.85;font-style:italic}
+.audio-intro h3{margin:0;font-size:1.1rem;letter-spacing:.04em}
+.audio-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-bottom:3rem}
+.audio-card{background:#fff;border-radius:4px;padding:20px;box-shadow:0 2px 12px #00000012;display:flex;flex-direction:column;gap:10px;border-top:3px solid var(--gold)}
+.audio-card strong{font-size:.92rem;color:var(--ink)}
+.audio-card span{font-size:.78rem;color:#888;font-style:italic}
+.audio-card audio{width:100%;margin-top:6px;accent-color:var(--brand)}
+
+/* ── Galería ─────────────────────────────────────── */
+.galeria-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:2rem}
+.galeria-card{border-radius:4px;overflow:hidden;position:relative;cursor:pointer;box-shadow:0 2px 10px #00000018;transition:transform .25s,box-shadow .25s}
+.galeria-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px #00000028}
+.galeria-card img,.galeria-card .gc-cover{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.galeria-card .gc-label{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,transparent 100%);padding:28px 10px 10px;font-size:.78rem;font-weight:700;color:#fff;letter-spacing:.02em}
+.galeria-card .gc-label em{display:block;font-weight:400;font-style:normal;color:#d4b87a;font-size:.73rem;margin-top:2px}
+</style>
+</head>
+<body data-p="multimedia"><header></header><main>
+
+<!-- Hero -->
+<div style="border-left:4px solid var(--gold);padding:18px 24px;margin-bottom:2.5rem;background:#fff;border-radius:0 4px 4px 0;box-shadow:0 2px 10px #0001">
+  <h1 style="margin:0 0 4px;font-size:1.8rem">Multimedia</h1>
+  <p style="margin:0;color:#777;font-size:.9rem;font-style:italic">Contenido audiovisual sobre historia del Perú y del mundo</p>
+</div>
+
+<!-- ═══ VIDEOS ══════════════════════════════════════════════ -->
+<div class="mm-header">
+  <span class="mm-label">Video</span>
+  <h2>Documentales de historia</h2>
+</div>
+
+<div class="video-grid">
+
+  <div class="video-card">
+    <iframe src="https://www.youtube.com/embed/yzOsw5kbzuc" title="El Imperio Inca" allowfullscreen loading="lazy"></iframe>
+    <div class="vc-info">
+      <strong>El Imperio Inca</strong>
+      <span>DW Español &mdash; Historia, organización y grandeza del Tawantinsuyu</span>
+    </div>
+  </div>
+
+  <div class="video-card">
+    <iframe src="https://www.youtube.com/embed/0XEJUivSy-U" title="Roma y Egipto" allowfullscreen loading="lazy"></iframe>
+    <div class="vc-info">
+      <strong>Roma y Egipto: Una dependencia imperial</strong>
+      <span>Imperios Documentales &mdash; Cómo Roma dependía del trigo de Egipto</span>
+    </div>
+  </div>
+
+  <div class="video-card">
+    <iframe src="https://www.youtube.com/embed/GquL2sMZJ4U" title="El Imperio que venció a los invasores" allowfullscreen loading="lazy"></iframe>
+    <div class="vc-info">
+      <strong>El Imperio que venció a los invasores</strong>
+      <span>DW Historias &mdash; La resistencia del mundo antiguo ante las grandes migraciones</span>
+    </div>
+  </div>
+
+  <div class="video-card">
+    <iframe src="https://www.youtube.com/embed/BWW9wqZClvM" title="168 españoles vs 80.000 incas" allowfullscreen loading="lazy"></iframe>
+    <div class="vc-info">
+      <strong>168 españoles vs 80 000 soldados incas</strong>
+      <span>Mente Curiosa &mdash; La caída del Imperio Inca ante la conquista española</span>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══ AUDIO ════════════════════════════════════════════════ -->
+<div class="mm-header">
+  <span class="mm-label">Audio</span>
+  <h2>Música de ambientación</h2>
+</div>
+
+<div class="audio-intro">
+  <div>
+    <h3>Música para leer historia</h3>
+    <p>Ambientación sonora seleccionada para acompañar tu lectura. Reproduce mientras exploras el catálogo.</p>
+  </div>
+  <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#f3e6c8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+</div>
+
+<div class="audio-grid">
+
+  <div class="audio-card">
+    <strong>Ambientación Clásica Romana</strong>
+    <span>Música orquestal para acompañar lecturas de historia antigua</span>
+    <audio controls>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <div class="audio-card">
+    <strong>Melodías Andinas</strong>
+    <span>Música tradicional andina para lecturas de historia peruana</span>
+    <audio controls>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <div class="audio-card">
+    <strong>Épica Instrumental</strong>
+    <span>Música instrumental para lecturas de historia mundial y grandes conflictos</span>
+    <audio controls>
+      <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+</div>
+
+<!-- ═══ GALERÍA ══════════════════════════════════════════════ -->
+<div class="mm-header">
+  <span class="mm-label">Galería</span>
+  <h2>Portadas del catálogo</h2>
+</div>
+
+<div class="galeria-grid" id="galeria"></div>
+
+</main><footer></footer>
+<script src="app.js"></script>
+<script>
+const libros = typeof load === 'function' ? load() : [];
+const g = document.getElementById('galeria');
+if (libros.length) {
+  g.innerHTML = libros.map(b => {
+    let h = 0;
+    for (const ch of b.t) h = (h * 31 + ch.charCodeAt(0)) % 360;
+    const fondo = `hsl(${h},42%,26%)`;
+    const img = b.i ? `<img src="${b.i}" alt="${b.t}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : '';
+    const fb  = `<div class="gc-cover" style="background:${fondo};display:${b.i?'none':'flex'};align-items:center;justify-content:center;font-size:.8rem;padding:16px;text-align:center;color:#f3e6c8;font-weight:700">${b.t}</div>`;
+    return `<div class="galeria-card" title="${b.t}">${img}${fb}<div class="gc-label">${b.t}<em>${b.a}</em></div></div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
