@@ -1,4 +1,4 @@
-const KEY = 'libros_v1', WA = '51948999002', CLAVE = 'admin123';
+const KEY = 'libros_v1', WA = '51902684010', CLAVE = 'admin123';
 const SEED = [
     { id: 1, t: 'El Imperio de los Incas', a: 'R. Quispe', c: 'Perú', p: 59.9, s: 12, i: 'media/libro1.jpg' },
     { id: 2, t: 'Independencia del Perú', a: 'M. Paredes', c: 'Perú', p: 49.9, s: 8, i: 'media/libro2.jpg' },
@@ -80,7 +80,6 @@ if (pg == 'admin') {
         K.forEach(k => b[k] = $('#f_' + k).value.trim()); b.p = +b.p; b.s = +b.s;
         save(id ? l.map(x => x.id == id ? b : x) : [...l, b]); e.target.reset(); $('#f_id').value = ''; tabla()
     };
-    vista();
 
     // ── Mensajes de contacto ──────────────────────────────────
     const MSG_API = (location.hostname === 'localhost' && location.pathname.includes('/libreria-historia'))
@@ -129,4 +128,5 @@ if (pg == 'admin') {
             fetch(`${MSG_API}?accion=borrar&id=${id}`)
                 .then(() => cargarMensajes());
     };
+    vista();
 }

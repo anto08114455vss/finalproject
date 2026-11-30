@@ -84,7 +84,7 @@ try {
         "Tu mensaje:\n\"{$mensaje}\"\n" .
         "────────────────────────────\n\n" .
         "Horario de atención: Lun–Sáb  9:00 – 19:00\n" .
-        "WhatsApp: +51 948 999 002\n\n" .
+        "WhatsApp: +51 902 684 010\n\n" .
         "Saludos,\n" . TIENDA . "\nPiura, Perú";
     $mail->send();
 } catch (Exception $e) {
