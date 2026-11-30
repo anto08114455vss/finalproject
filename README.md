@@ -17,3 +17,4 @@ Librería especializada en historia del Perú y del mundo.
 El proyecto detecta automáticamente si se ejecuta bajo `/libreria-historia/` en `localhost` para usar `enviar.php` y `mensajes.php`, y en Vercel utiliza las funciones serverless `/api/enviar` y `/api/mensajes`.
 "# proyectowebb" 
 "# proyectofinal" 
+"# finalproject" 
