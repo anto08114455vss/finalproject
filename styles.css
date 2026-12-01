@@ -82,3 +82,11 @@ footer{padding:16px 12px}
 .reply-box{margin-top:12px;padding-top:12px;border-top:1px dashed #ddd;display:flex;flex-direction:column;gap:8px}
 .reply-history{margin-top:10px;display:flex;flex-direction:column;gap:6px}
 .reply-item{background:#f4faf4;border-left:3px solid #2e7d32;padding:8px 12px;border-radius:6px;font-size:.9rem}
+
+/* ===== Logo circular ===== */
+nav a.brand{display:flex;align-items:center;gap:10px;margin-right:auto;border-bottom:0;text-decoration:none}
+nav a.brand:hover{border-bottom:0}
+nav a.brand img{width:44px;height:44px;border-radius:50%;display:block;box-shadow:0 0 0 2px var(--gold)}
+nav a.brand b{margin-right:0}
+.hero-logo{width:170px;height:170px;border-radius:50%;display:block;margin:0 auto 18px;box-shadow:0 6px 24px #0007}
+@media(max-width:600px){nav a.brand{width:100%;margin:0 0 6px}.hero-logo{width:130px;height:130px}}

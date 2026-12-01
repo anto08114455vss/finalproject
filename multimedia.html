@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Multimedia · Crónicas &amp; Pergaminos</title>
+<link rel="icon" type="image/png" href="media/favicon.png">
 <link rel="stylesheet" href="styles.css">
 <style>
 /* ── Cabecera de sección ─────────────────────────── */
@@ -16,6 +17,7 @@
 .video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;margin-bottom:3rem}
 .video-card{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 2px 12px #00000012;transition:box-shadow .25s}
 .video-card:hover{box-shadow:0 6px 24px #00000022}
+.video-card video{width:100%;aspect-ratio:16/9;border-radius:0;display:block;background:#000}
 .video-card iframe{width:100%;aspect-ratio:16/9;border:none;display:block}
 .vc-info{padding:14px 16px 16px;border-top:3px solid var(--gold)}
 .vc-info strong{display:block;font-size:.95rem;color:var(--ink);margin-bottom:5px;line-height:1.4}
@@ -85,6 +87,17 @@
     <div class="vc-info">
       <strong>168 españoles vs 80 000 soldados incas</strong>
       <span>Mente Curiosa &mdash; La caída del Imperio Inca ante la conquista española</span>
+    </div>
+  </div>
+
+  <div class="video-card">
+    <video controls preload="metadata" poster="media/video-poster.jpg">
+      <source src="media/transmision-interrumpida.mp4" type="video/mp4">
+      Su navegador no admite la reproducción de video.
+    </video>
+    <div class="vc-info">
+      <strong>Aviso: transmisión interrumpida</strong>
+      <span>Crónicas &amp; Pergaminos &mdash; Ofrecemos disculpas: el programa se apagó en plena transmisión</span>
     </div>
   </div>
 
